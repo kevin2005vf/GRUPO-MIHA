@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo Miha Perfumes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <nav class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="#" onclick="filterGender('Masculino')">Caballeros</a>
+                <a href="#" onclick="filterGender('Femenino')">Damas</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="#" id="btn-search">&#128269;</a> 
+                <a href="#" id="btn-cart">&#128722; <span id="cart-count">0</span></a>   
+            </div>
+        </div>
+    </header>
+
+    <div id="search-bar" class="search-container" style="display:none;">
+        <input type="text" id="input-search" placeholder="Buscar perfume...">
+    </div>
+
+   <section class="hero-short">
+        <div class="container">
+            <img src="img/fondo.png.jpeg" alt="Grupo Miha Logo" class="hero-logo-main">
+            <div class="hero-action">
+                <button class="btn-hero-scroll" onclick="document.querySelector('.categories').scrollIntoView({behavior: 'smooth'})">
+                    ENCUENTRA TU PERFUME
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-empresa container">
+        <div class="text-block">
+            <span class="tagline">100% ORIGINALES</span>
+            <h2>Excelencia en Fragancias</h2>
+            <p>Somos una página dedicada a la venta de perfumes 100% originales, ofreciendo calidad, confianza y las mejores fragancias para cada estilo.Acordamos el envío y la entrega mediante WhatsApp. Si no encuentras lo que buscabas, contáctanos y lo conseguimos para ti.</p>
+        </div>
+    </section>
+
+    <section class="categories container">
+        <div id="product-container" class="product-grid">
+            <p class="loading">Cargando catálogo...</p>
+        </div>
+    </section>
+
+    <footer id="contacto" class="contacto-hero">
+        <div class="container">
+            <div class="contacto-box">
+                <span class="contacto-tag">CONTACTO DIRECTO</span>
+                <h2>¿Buscas algo específico?</h2>
+                <div class="contacto-botones">
+                    <a href="https://wa.me/525528103039" target="_blank" class="btn-contacto wa">WhatsApp</a>
+                    <a href="https://www.instagram.com/grupo_miha_oficial/" target="_blank" class="btn-contacto ig">Instagram</a>
+                    
+                </div>
+                
+                
+    
+            </div>
+            <p class="copyright">© 2026 GRUPO MIHA PERFUMES</p>
+        </div>
+    </footer>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Tu Carrito</h2>
+            <div id="cart-items"></div>
+            <p><strong>Total: $<span id="cart-total">0.00</span></strong></p>
+            <button id="btn-whatsapp-cart" class="btn-whatsapp-final">FINALIZAR POR WHATSAPP</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

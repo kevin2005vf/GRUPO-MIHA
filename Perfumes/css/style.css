@@ -1,0 +1,246 @@
+/* ======================================================
+   1. CONFIGURACIÓN BASE Y RESET
+   ====================================================== */
+* {
+    box-sizing: border-box; /* Fundamental para que el padding no rompa las medidas */
+    margin: 0;
+    padding: 0;
+}
+
+body { 
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+    background: #fff; 
+    color: #333;
+    overflow-x: hidden; /* Evita desbordamiento horizontal en móviles */
+    line-height: 1.5;
+}
+
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 15px; 
+}
+
+/* ======================================================
+   2. NAVBAR RESPONSIVA (STICKY)
+   ====================================================== */
+header { 
+    background: #000; 
+    color: #fff; 
+    padding: 15px 0; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    border-bottom: 1px solid #c5a059;
+}
+
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a { 
+    color: #fff; 
+    text-decoration: none; 
+    font-weight: bold; 
+    text-transform: uppercase; 
+    font-size: 13px; 
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #c5a059;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-icons a { 
+    color: #fff; 
+    text-decoration: none; 
+    font-size: 20px; 
+    position: relative; 
+}
+
+#cart-count { 
+    background: #c5a059; 
+    color: #000; 
+    font-size: 10px; 
+    font-weight: bold;
+    padding: 2px 6px; 
+    border-radius: 50%; 
+    position: absolute; 
+    top: -10px; 
+    right: -10px; 
+}
+
+/* ======================================================
+   3. HERO (IMAGEN AL 100% DE LA DIVISIÓN)
+   ====================================================== */
+.hero-short { 
+    background: #000; 
+    padding: 0; /* Quitamos padding para que la imagen toque los bordes */
+    text-align: center;
+    width: 100%;
+}
+
+/* Forzamos el contenedor del hero a ocupar todo el ancho */
+.hero-short .container {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+}
+
+.hero-logo-main { 
+    width: 100%; /* Ocupa todo el ancho disponible */
+    max-width: none; /* Quitamos el límite de ancho para PC */
+    height: auto;
+    display: block; /* Elimina espacio en blanco inferior */
+}
+
+/* Sección de acción debajo de la imagen (con padding nuevamente) */
+.hero-action { 
+    background: #000;
+    padding: 30px 15px 50px 15px; 
+    text-align: center;
+}
+
+.btn-hero-scroll {
+    background: transparent;
+    color: #c5a059;
+    border: 2px solid #c5a059;
+    padding: 15px 40px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.btn-hero-scroll:hover {
+    background: #c5a059;
+    color: #000;
+}
+
+/* ======================================================
+   4. INFO EMPRESA (CORRECCIÓN DE CENTRADO)
+   ====================================================== */
+.info-empresa { 
+    padding: 60px 15px; 
+    text-align: center; /* Centra todo el contenido del bloque */
+}
+
+.text-block {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.tagline { 
+    color: #c5a059; 
+    font-size: 12px; 
+    font-weight: bold;
+    letter-spacing: 3px; 
+    text-transform: uppercase;
+    display: block; /* Ocupa todo el ancho para centrarse */
+    margin-bottom: 10px;
+    text-align: center; /* Asegura centrado del texto */
+}
+
+.info-empresa h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.info-empresa p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* ======================================================
+   5. CATÁLOGO (GRID ADAPTABLE)
+   ====================================================== */
+.categories {
+    padding: 20px 0 60px 0;
+}
+
+.product-grid { 
+    display: grid; 
+    /* PC: 4 columnas */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px; 
+}
+
+.product-card { 
+    text-align: center; 
+    border: 1px solid #f0f0f0; 
+    padding: 20px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: box-shadow 0.3s;
+}
+
+.product-card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.product-card img { 
+    width: 100%; 
+    height: 280px; /* Altura fija para uniformidad */
+    object-fit: contain; /* Ajusta imagen sin recortar */
+    background: #fff;
+    margin-bottom: 15px; 
+}
+
+.product-card h3 { 
+    font-size: 15px; 
+    text-transform: uppercase; 
+    margin: 10px 0;
+    min-height: 40px; /* Alinea títulos largos */
+    color: #000;
+    font-weight: 400;
+}
+
+.precio { 
+    color: #c5a059; 
+    font-size: 20px; 
+    font-weight: bold;
+    margin-bottom: 20px; 
+}
+
+.btns-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.btn-add-cart { 
+    background: #000; 
+    color: #fff; 
+    border: none; 
+    padding: 12px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+.btn-quick { 
+    background: #fff; 
+    border: 1px solid #000; 
+    padding: 10px; 
+    width: 100%; 
+    cursor: pointer; 
+    font-size:
